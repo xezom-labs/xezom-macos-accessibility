@@ -54,12 +54,9 @@ The skill includes guidance for native controls, visible labels, keyboard and sw
 
 ## About Xezom
 
-Xezom builds assistive software, developer tools, and tools for exploring public data. This skill is free to use in your own Mac apps and requires no Xezom account. [Visit Xezom](https://www.xezom.com/)
+At Xezom, we explore how AI can help people use software in ways that work for them, whether they navigate by keyboard, speak a command, or listen to a screen reader. As AI agents take on more of the work of building software, we want accessibility to shape the choices those agents make from the start.
 
-- **Xezom Accessibility (XA)** is our developer product for reviewing projects against WCAG criteria, tracing where people encounter barriers during a task, and verifying fixes. [Explore XA](https://www.xezom.com/xezom-accessibility)
-- **WA Money Flow** lets you explore Washington public finances by county. [Explore WA Money Flow](https://www.xezom.com/wa-money-flow)
-- **LUMENKEY** is an assistive typing prototype, and **Tazko** is a planning tool in development around ADHD needs. [Browse Xezom’s projects](https://www.xezom.com/#ecosystem)
-- Read development notes and release updates on the [Xezom Blog](https://www.xezom.com/blog).
+This free, open-source skill puts that idea into practice for Mac developers. An agent working on an export dialog can use it to give the Export button a name someone can speak, check where keyboard focus goes when the dialog closes, and identify what still needs a person to verify with VoiceOver. [Visit Xezom](https://www.xezom.com/) · [Read the Xezom Blog](https://www.xezom.com/blog)
 
 ## License
 
