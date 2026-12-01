@@ -4,7 +4,9 @@ A free, open-source agent skill from Xezom for building and testing accessible w
 
 ## Try it in a project
 
-For a Codex project, run these commands at the root of your Mac app’s source tree. The second command creates a dedicated directory for the skill.
+### Codex
+
+Run these commands at the root of your Mac app’s source tree.
 
 ```sh
 mkdir -p .agents/skills
@@ -15,7 +17,22 @@ Open the project in a fresh Codex session. Give the agent a concrete task, the n
 
 > Use $xezom-macos-accessibility on my Mac app’s export sheet. Start with a document open. Use only the keyboard to choose a destination, cancel, then reopen the sheet and export. Record where focus lands after each action, check that the file exists, and tell me which VoiceOver observations still need a listener.
 
-If your tool accepts instructions directly, you can also point it to [SKILL.md](SKILL.md).
+### Claude Code and GitHub Copilot CLI
+
+Both assistants support this skill’s format and recognize the same project folder. From the root of your Mac app’s repository, install one copy for both.
+
+```sh
+mkdir -p .claude/skills
+git clone https://github.com/xezom-labs/xezom-macos-accessibility.git .claude/skills/xezom-macos-accessibility
+```
+
+In **Claude Code**, enter `/xezom-macos-accessibility` followed by your task. In **GitHub Copilot CLI**, ask “Use the xezom-macos-accessibility skill to check keyboard focus when I cancel the export sheet.” If you already installed the skill under `.agents/skills` for Codex, Copilot CLI can use that copy too.
+
+These setup instructions follow both vendors’ documentation. End-to-end testing with this skill in Claude Code and Copilot CLI is still pending. [Claude Code skills](https://code.claude.com/docs/en/skills) · [GitHub Copilot CLI skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)
+
+### Other AI assistants
+
+Attach [SKILL.md](SKILL.md) or paste its contents into a conversation, then share the relevant SwiftUI or AppKit code and describe the task. An assistant can suggest improvements from source alone. Verifying where focus lands after a sheet closes requires access to the running Mac app.
 
 ## Use a visible button name as a spoken command
 
