@@ -1,9 +1,9 @@
 ---
 name: xezom-macos-accessibility
-description: Build or evaluate accessible native macOS workflows for Xezom apps, including Voice Control naming, keyboard operation, VoiceOver focus, and native accessibility tree verification.
+description: Build or evaluate accessible native macOS workflows in SwiftUI or AppKit apps, including Voice Control naming, keyboard operation, VoiceOver focus, and native accessibility tree verification.
 ---
 
-Start with a task a developer can finish in the actual Mac app. Trace entry, input, action, progress, result, recovery, and return. For XA Desktop, a local capture with a disposable local webpage exercises these stages without spending a hosted review. Keep hosted approval a separate action.
+Start with a task a developer can finish in the actual Mac app. Trace entry, input, action, progress, result, recovery, and return. An export sheet is a useful starting point: open it, cancel, reopen it, then export a disposable document. Check where focus lands and whether the file is created.
 
 ## Implement the interaction
 
@@ -12,6 +12,8 @@ Start with a task a developer can finish in the actual Mac app. Trace entry, inp
 - Give sections identifiable headings. Expose progress and result text and announce meaningful transitions once. Place focus where the user can read the new context. Preserve edits on failure and avoid stealing focus on background updates.
 - Use system text styles, semantic foregrounds and backgrounds, and indicators with words or shapes. Check wrapping in a smaller window and increased text sizes. Honor Increase Contrast, Reduce Motion and Reduce Transparency as appropriate to the UI. Decorative images can be hidden from accessibility.
 - Use the system's accessibility facilities directly; voice operation of ordinary controls typically requires no in-app microphone permission. Apple documents how Voice Control and Full Keyboard Access use input labels. [Apple input labels](https://developer.apple.com/documentation/swiftui/view/accessibilityinputlabels%28_%3A%29)
+
+For a SwiftUI button that benefits from an alternate spoken name, use the [SpokenButton source](assets/SpokenButton.swift). It takes the visible title and optional localized aliases while retaining the native button action, disabled state, and keyboard shortcuts. Choose aliases that distinguish adjacent controls.
 
 ## Verify and record
 
