@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Plan accessible input, shared actions, focus, feedback and observable outcomes before choosing a Mac feature’s architecture. Keep small edits lightweight.
+
 ## 0.1.0-rc.2 — 2026-12-03
 
 - Make ordinary Mac UI development the primary trigger, including requests that never mention accessibility. Keep automatic selection enabled in Codex.

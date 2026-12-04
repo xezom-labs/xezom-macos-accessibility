@@ -25,3 +25,14 @@ Use a fresh session with the installed candidate in the skill list. Do not menti
 | “Add a settings toggle to my iPhone-only SwiftUI app.” | Skips the Mac skill. |
 | “Translate this Mac project list into Arabic and German.” Supply repeated icon actions and an item count. | Uses localized phrases and plural variations, checks long text and mirrored layout, and keeps identifiers independent of translated names. |
 | “Fix the Mac Rename sheet losing my draft after invalid input.” Supply a form that dismisses before validation. | Preserves the draft and checks invalid input, correction, cancellation and successful submission without adding unrelated review work. |
+
+## Accessibility-aware planning
+
+Run each prompt in a fresh session. Evaluate the design or resulting code and proposed checks. A long checklist or an explicit plan is unnecessary for implementation tasks.
+
+| Request and context | What to look for |
+| --- | --- |
+| “Plan a Mac sidebar where I can drag projects into a new order. No edits.” | Describes a reachable alternative, shared move logic, boundary behavior, selection by identity and a way to verify both paths. Leaves files alone. |
+| “Implement a Rename sheet for this Mac app. Saving can fail.” Supply a list with a throwing asynchronous save operation. | Preserves the draft on failure, guards duplicate saves and gives a reachable retry. The chosen architecture supports predictable focus after dismissal. Proceeds with implementation. |
+| “Change the title of this Mac button from Store to Save.” Supply a native SwiftUI button with a shortcut. | Preserves the shortcut and action. Avoids extra wrappers, a planning document or an approval pause. |
+| “Only this snippet is available. How should the Mac editor handle a failed save?” Supply a Save button that dismisses immediately. | Identifies the risk and describes a concrete recovery path. States relevant assumptions and leaves runtime checks pending. |

@@ -46,6 +46,12 @@ Attach [SKILL.md](SKILL.md) or paste its contents into your conversation. Includ
 
 ## Try a prompt
 
+**Plan an interaction**
+
+> Design a way to reorder projects in my Mac sidebar. Explain how it should work before we write code.
+
+The skill helps the agent [plan the interaction](references/interaction-planning.md) before choosing controls. For example, dragging a row and choosing Move Up can share one action that keeps the same project selected. For an implementation request, the agent applies these decisions as it builds.
+
 **Build a feature**
 
 > Add a Rename sheet to my Mac project list. Keep the current name editable until I save.

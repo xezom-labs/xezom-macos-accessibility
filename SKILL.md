@@ -1,6 +1,6 @@
 ---
 name: xezom-macos-accessibility
-description: Use whenever building or changing native macOS UI in SwiftUI or AppKit, even without an accessibility request. Apply Apple’s guidance to Mac windows, settings, menus, forms, lists, focus and input. Also use for Mac UI design and source feedback. Skip non-UI work and other platforms unless a Mac interface is affected.
+description: Use whenever planning, building or changing native macOS UI in SwiftUI or AppKit, even without an accessibility request. Apply Apple’s guidance to Mac windows, settings, menus, forms, lists, focus and input. Also use for Mac UI design and source feedback. Skip non-UI work and other platforms unless a Mac interface is affected.
 ---
 
 # Build accessible Mac features
@@ -10,6 +10,14 @@ Treat accessibility as part of the requested feature from the first design decis
 Start with the person’s task and the requested change. Identify the framework, minimum macOS version, existing controls and expected result. Use Apple’s [Accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility) and the API documentation for the target SDK. Distinguish Apple’s recommendations from project choices.
 
 When building a feature, implement accessibility alongside the interaction. For a design question, describe the intended behavior. For a source-only request, inspect the supplied code, explain the likely effect and suggest a specific change. Leave files and runtime settings alone in review-only work. Stay within the feature the developer asked about.
+
+## Plan before choosing the implementation
+
+Before choosing a view hierarchy, state model or input handlers, identify what the person must be able to do and how they will know it worked. Inspect the existing feature first when available. For a small edit, apply this reasoning inline and preserve working behavior.
+
+For new workflows, custom controls or changes involving multiple states, follow the [interaction planning guide](references/interaction-planning.md). Decide how people reach and operate each action without a pointer, which state owns the result, and where focus and feedback belong after transitions. If the proposed design blocks a path, change the design before coding. Turn the important decisions into observable checks.
+
+For a planning-only request, explain the relevant decisions and stop before editing. For implementation requests, carry the decisions into the code and checks without an extra approval step or a separate planning document.
 
 ## Design the interaction
 
@@ -28,7 +36,7 @@ When building a feature, implement accessibility alongside the interaction. For 
 
 ## Check the change
 
-For changes to interaction behavior, use [focused regression checks](references/regression-testing.md). Reuse the project’s test target where available. For a small change, check the affected behavior without introducing a new testing framework.
+Revisit the outcomes chosen during planning. If the implementation changed the interaction, update the checks to match the intended user outcome. For behavior changes, use [focused regression checks](references/regression-testing.md). Reuse the project’s test target where available. For a small change, check the affected behavior without introducing a new testing framework.
 
 When runtime work is in scope and available, build and exercise the changed interaction with disposable data. Inspect native roles, names, values, states and focus in Accessibility Inspector or an equivalent native tool. Check the result, including cancellation or recovery when relevant. Follow Apple’s [testing guidance](https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app). Ask before changing someone’s accessibility preferences.
 
