@@ -74,6 +74,9 @@ Look for a labeled field, keyboard shortcuts, a readable validation error and a 
 | Validate a draft and handle Return and Escape in SwiftUI | [RenameSheet.swift](assets/RenameSheet.swift) · macOS 12+ |
 | Connect an AppKit text field to its visible label | [AccessibleTextField.swift](assets/AccessibleTextField.swift) |
 | Restore AppKit editing focus when native restoration fails | [FocusRestoration.swift](assets/FocusRestoration.swift) |
+| Match an AppKit keyboard focus ring to inset artwork | [InsetFocusButton.swift](assets/InsetFocusButton.swift) |
+| Add a SwiftUI menu bar utility with status, Settings and Quit | [SyncMenuExtra.swift](assets/SyncMenuExtra.swift) · macOS 14+ |
+| Keep a SwiftUI field editable with an error that braille users can revisit | [ProjectNameEditor.swift](assets/ProjectNameEditor.swift) · macOS 12+ |
 
 ### One button, two spoken names
 
@@ -92,6 +95,9 @@ With Voice Control enabled, try “Click Export PDF” and “Click Save PDF” 
 | What to check | Guide |
 | --- | --- |
 | Tab order, shortcuts and focus after closing a sheet | [Keyboard navigation](references/keyboard-navigation.md) |
+| Focus ring visibility, clipping and contrast | [Focus indicators](references/focus-indicators.md) |
+| Status item discovery, keyboard operation and dismissal | [Menu bar utilities](references/menu-bar.md) |
+| Braille panel output, physical panning and cursor routing | [Braille displays](references/braille.md) |
 | Reading order, field names and announcements | [VoiceOver](references/voiceover.md) |
 | Visible names and spoken commands | [Voice Control](references/voice-control.md) |
 | Scanning, selection and alternatives to gestures | [Switch Control](references/switch-control.md) |

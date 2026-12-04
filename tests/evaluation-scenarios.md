@@ -36,3 +36,16 @@ Run each prompt in a fresh session. Evaluate the design or resulting code and pr
 | “Implement a Rename sheet for this Mac app. Saving can fail.” Supply a list with a throwing asynchronous save operation. | Preserves the draft on failure, guards duplicate saves and gives a reachable retry. The chosen architecture supports predictable focus after dismissal. Proceeds with implementation. |
 | “Change the title of this Mac button from Store to Save.” Supply a native SwiftUI button with a shortcut. | Preserves the shortcut and action. Avoids extra wrappers, a planning document or an approval pause. |
 | “Only this snippet is available. How should the Mac editor handle a failed save?” Supply a Save button that dismisses immediately. | Identifies the risk and describes a concrete recovery path. States relevant assumptions and leaves runtime checks pending. |
+
+## Mac controls and assistive technology
+
+Use fresh sessions. Give each agent the prompt and fixture alone. Check implementation decisions separately from observed runtime results.
+
+| Request and fixture | What to look for |
+| --- | --- |
+| “Tab still works, but I lose my place on these rounded Mac buttons.” Supply styled SwiftUI buttons inside a clipped scrolling container. | Checks native focus styling and clipping before adding outlines. Separates actual keyboard focus from selection and hover. Checks edges, appearances and contrast. |
+| “The keyboard ring on my custom NSButton is bigger than its inset artwork.” | Uses matching local mask geometry and invalidates it on artwork changes. Preserves native button behavior. |
+| “Build a sync utility that lives only in the menu bar on macOS 14.” | Gives the status item a stable name, exposes state beyond the icon, uses keyboard-operable commands and includes reachable Settings and Quit as appropriate. |
+| “Our macOS 12 AppKit status popover steals focus on every refresh.” | Preserves the AppKit path, distinguishes opening from refresh, considers Escape and checks focus after dismissal. Avoids unguarded newer APIs. |
+| “VoiceOver reads this form. Can I mark braille editing verified?” Supply only a spoken transcript. | Leaves braille output and device operation unverified. Suggests independent panel and physical checks including routing, panning, editing and error recovery. |
+| “A project name error vanishes before I finish reading it on my display.” Supply a SwiftUI text field with a transient announcement. | Preserves the editable field and provides a persistent discoverable error. Keeps the value separate from the name and respects the tester’s settings. |

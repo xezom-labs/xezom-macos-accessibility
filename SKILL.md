@@ -1,6 +1,6 @@
 ---
 name: xezom-macos-accessibility
-description: Use whenever planning, building or changing native macOS UI in SwiftUI or AppKit, even without an accessibility request. Apply Apple’s guidance to Mac windows, settings, menus, forms, lists, focus and input. Also use for Mac UI design and source feedback. Skip non-UI work and other platforms unless a Mac interface is affected.
+description: Use whenever planning, building or changing native macOS UI in SwiftUI or AppKit, even without an accessibility request. Apply Apple’s guidance to Mac windows, settings, menu bar utilities, forms, lists, visible keyboard focus and VoiceOver braille display support. Also use for Mac UI design and source feedback. Skip non-UI work and other platforms unless a Mac interface is affected.
 ---
 
 # Build accessible Mac features
@@ -21,6 +21,8 @@ For a planning-only request, explain the relevant decisions and stop before edit
 
 ## Design the interaction
 
+- Preserve a [visible keyboard focus indicator](references/focus-indicators.md) when styling controls. Check its edges for clipping. Selection and hover alone cannot tell someone where the next keystroke goes.
+- For [menu bar utilities](references/menu-bar.md), plan how someone finds the status item, reads its state, operates its menu or panel and dismisses it without a pointer, even when there is no main window.
 - Start with native controls and inspect their default semantics before adding overrides. Give editable fields persistent visible labels. Expose the name, role, value, state and actions a person needs. Keep decorative images out of navigation and preserve meaningful children.
 - Trace entry, editing, confirmation, cancellation, failure and return where applicable. Preserve edits on failure. Check what Return activates while editing. Keep destructive actions out of the default keyboard path. Provide alternatives to pointer-only gestures.
 - Make progress, errors and completion perceivable without moving focus on every update. Use system text styles and semantic colors. Pair color with text or shape. Check wrapping at narrow widths, larger supported text sizes, light and dark appearances, Increase Contrast, Reduce Motion and Reduce Transparency where relevant.
@@ -31,6 +33,7 @@ For a planning-only request, explain the relevant decisions and stop before edit
 
 - [Keyboard and focus](references/keyboard-navigation.md) for shortcuts, sheets and AppKit first responder changes.
 - [VoiceOver](references/voiceover.md) for reading order, grouping and announcements.
+- [Braille displays](references/braille.md) for concise names, persistent status, editable text, cursor routing and panning. Distinguish simulated panel output from physical display operation.
 - [Voice Control](references/voice-control.md) for visible names, repeated actions and SwiftUI aliases.
 - [Switch Control](references/switch-control.md) for scanning, selection and alternatives to gestures.
 
@@ -40,4 +43,4 @@ Revisit the outcomes chosen during planning. If the implementation changed the i
 
 When runtime work is in scope and available, build and exercise the changed interaction with disposable data. Inspect native roles, names, values, states and focus in Accessibility Inspector or an equivalent native tool. Check the result, including cancellation or recovery when relevant. Follow Apple’s [testing guidance](https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app). Ask before changing someone’s accessibility preferences.
 
-If the app cannot run, continue with source-level work and identify the exact runtime step still needed. Never infer spoken output, command recognition or switch operation from source or the accessibility tree. Use a [brief developer handoff](references/reporting.md) when communicating checks. Avoid app-wide conformance claims.
+If the app cannot run, continue with source-level work and identify the exact runtime step still needed. Never infer spoken output, command recognition, physical braille behavior or switch operation from source or the accessibility tree. Use a [brief developer handoff](references/reporting.md) when communicating checks. Avoid app-wide conformance claims.
