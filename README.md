@@ -1,6 +1,10 @@
 # Xezom macOS Accessibility
 
-A free, open-source agent skill from Xezom for building and testing accessible workflows in native Mac apps. Use it when implementing a window, changing focus behavior, or checking whether someone can complete a task with their usual input method.
+Use this free, open-source skill to apply [Apple’s accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility) as you build SwiftUI and AppKit features. Start with an interaction in your app. The skill helps choose native controls, connect labels, handle focus and check the result. It works independently of any Xezom product or account.
+
+> Use $xezom-macos-accessibility to add a Rename sheet to my AppKit project list. Keep the current name editable after a validation error and return focus to the list on cancellation.
+
+For design or source-only feedback, share the relevant view and say what should stay unchanged. A source review can explain expected behavior. Verifying keyboard focus or spoken output requires a running app.
 
 ## Try it in a project
 
@@ -13,7 +17,7 @@ mkdir -p .agents/skills
 git clone https://github.com/xezom-labs/xezom-macos-accessibility.git .agents/skills/xezom-macos-accessibility
 ```
 
-Open the project in a fresh Codex session. Give the agent a concrete task, the name of the build to run, and the input method to use. For example:
+Open the project in a fresh Codex session. For a runtime check, identify the build, task and input method.
 
 > Use $xezom-macos-accessibility on my Mac app’s export sheet. Start with a document open. Use only the keyboard to choose a destination, cancel, then reopen the sheet and export. Record where focus lands after each action, check that the file exists, and tell me which VoiceOver observations still need a listener.
 
@@ -46,11 +50,16 @@ SpokenButton("Export PDF", alternatives: ["Save PDF"]) {
 
 Here, `exportPDF()` is your app’s existing action. With Voice Control enabled, try “Click Export PDF” and “Click Save PDF.” Confirm each activates the same button once.
 
-## What a check should produce
+## AppKit examples
 
-A short record of the app build, macOS version, task, method, outcome, and any steps still open. For the export example, the expected evidence includes the focused control after cancellation and the exported file. A claim about an announcement requires someone to hear it. A claim about a Voice Control command requires someone to speak it and observe the result.
+- [AccessibleTextField.swift](assets/AccessibleTextField.swift) creates a persistent label, connects it to an editable field and returns both the stack and the field. Pass a localized title.
+- [FocusRestoration.swift](assets/FocusRestoration.swift) checks whether an editable field or its field editor received focus after a sheet closes. Use it only when native restoration fails and focus belongs back in that field.
 
-The skill includes guidance for native controls, visible labels, keyboard and switch access, focus, progress announcements, text sizing, contrast and reduced motion. It can guide a source review even when the agent cannot launch the app. In that case, record runtime checks as pending.
+## Development checks
+
+From the repository root on a Mac with Xcode, run `xcrun swiftc -swift-version 6 -typecheck assets/*.swift`. This checks compilation only. For runtime behavior, try the changed interaction in the app and follow the relevant [keyboard](references/keyboard-navigation.md), [VoiceOver](references/voiceover.md), [Voice Control](references/voice-control.md) or [Switch Control](references/switch-control.md) guide. Keep [developer notes](references/reporting.md) specific to what you observed.
+
+See the [skill evaluation scenarios](tests/evaluation-scenarios.md) and [changelog](CHANGELOG.md).
 
 ## About Xezom
 

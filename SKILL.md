@@ -1,22 +1,30 @@
 ---
 name: xezom-macos-accessibility
-description: Build or evaluate accessible native macOS workflows in SwiftUI or AppKit apps, including Voice Control naming, keyboard operation, VoiceOver focus, and native accessibility tree verification.
+description: Apply Apple’s accessibility guidance when designing, implementing, or changing native macOS features in SwiftUI or AppKit. Use for Mac controls, keyboard navigation, focus, VoiceOver, Voice Control, Switch Control, or source-only feedback on those interactions.
 ---
 
-Start with a task a developer can finish in the actual Mac app. Trace entry, input, action, progress, result, recovery, and return. An export sheet is a useful starting point: open it, cancel, reopen it, then export a disposable document. Check where focus lands and whether the file is created.
+# Build accessible Mac features
 
-## Implement the interaction
+Start with the person’s task and the requested change. Identify the framework, minimum macOS version, existing controls and expected result. Use Apple’s [Accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility) and the API documentation for the target SDK. Distinguish Apple’s recommendations from project choices.
 
-- Prefer native text fields, secure fields, buttons, lists, sheets and system file pickers. Give each editable field a persistent visible label. Name buttons for their action. Match the first Voice Control input label to the visible wording. For repeated rows add a distinguishing name, such as the task and website.
-- Keep actions usable with keyboard and Switch Control, including disclosure, cancellation and returning to the initiating control. Add discoverable menu commands or keyboard shortcuts for frequent actions. Avoid a default Return action that could accidentally upload evidence.
-- Give sections identifiable headings. Expose progress and result text and announce meaningful transitions once. Place focus where the user can read the new context. Preserve edits on failure and avoid stealing focus on background updates.
-- Use system text styles, semantic foregrounds and backgrounds, and indicators with words or shapes. Check wrapping in a smaller window and increased text sizes. Honor Increase Contrast, Reduce Motion and Reduce Transparency as appropriate to the UI. Decorative images can be hidden from accessibility.
-- Use the system's accessibility facilities directly; voice operation of ordinary controls typically requires no in-app microphone permission. Apple documents how Voice Control and Full Keyboard Access use input labels. [Apple input labels](https://developer.apple.com/documentation/swiftui/view/accessibilityinputlabels%28_%3A%29)
+When building a feature, implement accessibility alongside the interaction. For a design question, describe the intended behavior. For a source-only request, inspect the supplied code, explain the likely effect and suggest a specific change. Leave files and runtime settings alone in review-only work. Stay within the feature the developer asked about.
 
-For a SwiftUI button that benefits from an alternate spoken name, use the [SpokenButton source](assets/SpokenButton.swift). It takes the visible title and optional localized aliases while retaining the native button action, disabled state, and keyboard shortcuts. Choose aliases that distinguish adjacent controls.
+## Design the interaction
 
-## Verify and record
+- Start with native controls and inspect their default semantics before adding overrides. Give editable fields persistent visible labels. Expose the name, role, value, state and actions a person needs. Keep decorative images out of navigation and preserve meaningful children.
+- Trace entry, editing, confirmation, cancellation, failure and return where applicable. Preserve edits on failure. Check what Return activates while editing. Keep destructive actions out of the default keyboard path. Provide alternatives to pointer-only gestures.
+- Make progress, errors and completion perceivable without moving focus on every update. Use system text styles and semantic colors. Pair color with text or shape. Check wrapping at narrow widths, larger supported text sizes, light and dark appearances, Increase Contrast, Reduce Motion and Reduce Transparency where relevant.
+- For AppKit field labeling see [AccessibleTextField.swift](assets/AccessibleTextField.swift). Adapt examples to the existing view hierarchy and localization strategy.
 
-Launch the built app. Inspect its native accessibility tree for control roles, names, values, enabled states and focus. Exercise a representative workflow solely with keys, recording which controls receive focus and whether confirmation and cancellation work. Observe the result in the interface and independently inspect the expected artifact when appropriate.
+## Follow the relevant input path
 
-For spoken-command testing, use Voice Control with the visible labels. For VoiceOver, listen to the reading order, field labels, progress and results. For Switch Control, exercise scanning and selection. Report the specific method used for each observation. Tree inspection establishes the exposed semantics; speech recognition, spoken announcements and physical switch operation require separate observations. Record build, OS, workflow, verified outcome, and any remaining checks. Do not change a person's accessibility preferences without their agreement.
+- [Keyboard and focus](references/keyboard-navigation.md) for shortcuts, sheets and AppKit first responder changes.
+- [VoiceOver](references/voiceover.md) for reading order, grouping and announcements.
+- [Voice Control](references/voice-control.md) for visible names, repeated actions and SwiftUI aliases.
+- [Switch Control](references/switch-control.md) for scanning, selection and alternatives to gestures.
+
+## Check the change
+
+When runtime work is in scope and available, build and exercise the changed interaction with disposable data. Inspect native roles, names, values, states and focus in Accessibility Inspector or an equivalent native tool. Check the result, including cancellation or recovery when relevant. Follow Apple’s [testing guidance](https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app). Ask before changing someone’s accessibility preferences.
+
+If the app cannot run, continue with source-level work and identify the exact runtime step still needed. Never infer spoken output, command recognition or switch operation from source or the accessibility tree. Use a [brief developer handoff](references/reporting.md) when communicating checks. Avoid app-wide conformance claims.

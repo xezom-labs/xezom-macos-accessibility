@@ -1,0 +1,4 @@
+interface:
+  display_name: "Xezom macOS Accessibility"
+  short_description: "Build accessible SwiftUI and AppKit features for Mac"
+  default_prompt: "Use $xezom-macos-accessibility to implement this Mac feature with native controls and explain how to check keyboard and VoiceOver behavior."
