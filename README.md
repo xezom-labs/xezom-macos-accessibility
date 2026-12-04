@@ -2,7 +2,15 @@
 
 Use this free, open-source skill to apply [Apple’s accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility) as you build SwiftUI and AppKit features. Start with an interaction in your app. The skill helps choose native controls, connect labels, handle focus and check the result. It works independently of any Xezom product or account.
 
-> Use $xezom-macos-accessibility to add a Rename sheet to my AppKit project list. Keep the current name editable after a validation error and return focus to the list on cancellation.
+## Use it during everyday development
+
+Once installed, the skill is eligible for automatic selection in Codex when the task or project points to a native Mac interface. Try an ordinary request in a fresh session.
+
+> Add a Rename sheet to my Mac project list. Keep the current name editable until I save.
+
+The agent should use native controls, preserve the original name on cancellation, handle keyboard input and make validation errors readable. These choices belong in the feature itself. A change to a command-line parser or an iPhone-only view falls outside this skill’s scope.
+
+Selection depends on the host and context. To request it explicitly, include `$xezom-macos-accessibility` in Codex. See [Codex skill discovery](https://developers.openai.com/codex/skills/).
 
 For design or source-only feedback, share the relevant view and say what should stay unchanged. A source review can explain expected behavior. Verifying keyboard focus or spoken output requires a running app.
 
@@ -49,6 +57,12 @@ SpokenButton("Export PDF", alternatives: ["Save PDF"]) {
 ```
 
 Here, `exportPDF()` is your app’s existing action. With Voice Control enabled, try “Click Export PDF” and “Click Save PDF.” Confirm each activates the same button once.
+
+## SwiftUI forms and localization
+
+[RenameSheet.swift](assets/RenameSheet.swift) demonstrates a macOS 12+ sheet with an editable draft, visible error, initial keyboard focus and standard shortcuts. Present it from a selected row using the existing model’s rename action. Verify the row remains reachable after dismissal. Adapt the synchronous save path if the app can reject a rename.
+
+Use the [localization guide](references/localization.md) for translated names, counts, aliases and right-to-left layouts. The [regression checks](references/regression-testing.md) walk through cancellation, invalid input and a successful rename.
 
 ## AppKit examples
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-rc.2 — 2026-12-03
+
+- Make ordinary Mac UI development the primary trigger, including requests that never mention accessibility. Keep automatic selection enabled in Codex.
+- Add a SwiftUI Rename sheet, localization guidance, focused regression checks and scenarios for activation boundaries.
+
 ## 0.1.0-rc.1 — 2026-12-03
 
 First versioned candidate following the untagged public skill.

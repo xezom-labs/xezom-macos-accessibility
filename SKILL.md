@@ -1,9 +1,11 @@
 ---
 name: xezom-macos-accessibility
-description: Apply Apple’s accessibility guidance when designing, implementing, or changing native macOS features in SwiftUI or AppKit. Use for Mac controls, keyboard navigation, focus, VoiceOver, Voice Control, Switch Control, or source-only feedback on those interactions.
+description: Use whenever building or changing native macOS UI in SwiftUI or AppKit, even without an accessibility request. Apply Apple’s guidance to Mac windows, settings, menus, forms, lists, focus and input. Also use for Mac UI design and source feedback. Skip non-UI work and other platforms unless a Mac interface is affected.
 ---
 
 # Build accessible Mac features
+
+Treat accessibility as part of the requested feature from the first design decision. Use the project context to recognize a Mac target even when the prompt just says “add a settings toggle.” For shared views, scope Mac-specific behavior to macOS. Preserve existing accessible defaults and avoid adding unrelated work.
 
 Start with the person’s task and the requested change. Identify the framework, minimum macOS version, existing controls and expected result. Use Apple’s [Accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility) and the API documentation for the target SDK. Distinguish Apple’s recommendations from project choices.
 
@@ -14,7 +16,8 @@ When building a feature, implement accessibility alongside the interaction. For 
 - Start with native controls and inspect their default semantics before adding overrides. Give editable fields persistent visible labels. Expose the name, role, value, state and actions a person needs. Keep decorative images out of navigation and preserve meaningful children.
 - Trace entry, editing, confirmation, cancellation, failure and return where applicable. Preserve edits on failure. Check what Return activates while editing. Keep destructive actions out of the default keyboard path. Provide alternatives to pointer-only gestures.
 - Make progress, errors and completion perceivable without moving focus on every update. Use system text styles and semantic colors. Pair color with text or shape. Check wrapping at narrow widths, larger supported text sizes, light and dark appearances, Increase Contrast, Reduce Motion and Reduce Transparency where relevant.
-- For AppKit field labeling see [AccessibleTextField.swift](assets/AccessibleTextField.swift). Adapt examples to the existing view hierarchy and localization strategy.
+- Localize visible text and spoken names together. Use [localization guidance](references/localization.md) for interpolated names, counts, aliases, translated layouts and right-to-left navigation.
+- For a SwiftUI sheet with validation and keyboard actions, see [RenameSheet.swift](assets/RenameSheet.swift). For AppKit field labeling see [AccessibleTextField.swift](assets/AccessibleTextField.swift). Adapt examples to the existing view hierarchy and localization strategy.
 
 ## Follow the relevant input path
 
@@ -24,6 +27,8 @@ When building a feature, implement accessibility alongside the interaction. For 
 - [Switch Control](references/switch-control.md) for scanning, selection and alternatives to gestures.
 
 ## Check the change
+
+For changes to interaction behavior, use [focused regression checks](references/regression-testing.md). Reuse the project’s test target where available. For a small change, check the affected behavior without introducing a new testing framework.
 
 When runtime work is in scope and available, build and exercise the changed interaction with disposable data. Inspect native roles, names, values, states and focus in Accessibility Inspector or an equivalent native tool. Check the result, including cancellation or recovery when relevant. Follow Apple’s [testing guidance](https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app). Ask before changing someone’s accessibility preferences.
 
