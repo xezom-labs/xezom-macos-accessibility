@@ -1,54 +1,77 @@
 # Xezom macOS Accessibility
 
-Use this free, open-source skill to apply [Apple’s accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility) as you build SwiftUI and AppKit features. Start with an interaction in your app. The skill helps choose native controls, connect labels, handle focus and check the result. It works independently of any Xezom product or account.
+**Build accessible Mac interfaces with SwiftUI and AppKit.** This free, open-source skill helps coding assistants apply [Apple’s accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility) while they build your feature. It works without a Xezom account or subscription.
 
-## Use it during everyday development
+[Install](#install) · [Try a prompt](#try-a-prompt) · [Swift examples](#swift-examples) · [Testing guides](#testing-guides) · **[Contribute](#contribute)**
 
-Once installed, the skill is eligible for automatic selection in Codex when the task or project points to a native Mac interface. Try an ordinary request in a fresh session.
+## Contribute
 
-> Add a Rename sheet to my Mac project list. Keep the current name editable until I save.
+> [!TIP]
+> **Your experience using a Mac is enough to contribute.** Tell us what you were trying to do and where you got stuck. A sentence like “When I cancel Rename, I can’t tell which project has focus” gives us a concrete interaction to improve.
 
-The agent should use native controls, preserve the original name on cancellation, handle keyboard input and make validation errors readable. These choices belong in the feature itself. A change to a command-line parser or an iPhone-only view falls outside this skill’s scope.
+**[Share an accessibility barrier](https://github.com/xezom-labs/xezom-macos-accessibility/issues/new?template=accessibility.yml)** · [Suggest an improvement](https://github.com/xezom-labs/xezom-macos-accessibility/issues/new/choose) · [Contribute code or docs](CONTRIBUTING.md)
 
-Selection depends on the host and context. To request it explicitly, include `$xezom-macos-accessibility` in Codex. See [Codex skill discovery](https://developers.openai.com/codex/skills/).
+We welcome feedback in plain text. No code, screenshots or recordings required. Issues are public, so please leave out personal details. Read our [code of conduct](CODE_OF_CONDUCT.md) or [report a security concern privately](SECURITY.md).
 
-For design or source-only feedback, share the relevant view and say what should stay unchanged. A source review can explain expected behavior. Verifying keyboard focus or spoken output requires a running app.
+## Install
 
-## Try it in a project
+Choose your assistant and run the commands from the root of your Mac app’s repository.
 
 ### Codex
-
-Run these commands at the root of your Mac app’s source tree.
 
 ```sh
 mkdir -p .agents/skills
 git clone https://github.com/xezom-labs/xezom-macos-accessibility.git .agents/skills/xezom-macos-accessibility
 ```
 
-Open the project in a fresh Codex session. For a runtime check, identify the build, task and input method.
-
-> Use $xezom-macos-accessibility on my Mac app’s export sheet. Start with a document open. Use only the keyboard to choose a destination, cancel, then reopen the sheet and export. Record where focus lands after each action, check that the file exists, and tell me which VoiceOver observations still need a listener.
+Open a fresh Codex session. Codex can [select the skill automatically](https://developers.openai.com/codex/skills/) for native Mac UI work. To request it by name, include `$xezom-macos-accessibility` in your prompt.
 
 ### Claude Code and GitHub Copilot CLI
 
-Both assistants support this skill’s format and recognize the same project folder. From the root of your Mac app’s repository, install one copy for both.
+Both assistants can share one installation. If you already installed the skill for Codex, Copilot CLI can also use that copy.
 
 ```sh
 mkdir -p .claude/skills
 git clone https://github.com/xezom-labs/xezom-macos-accessibility.git .claude/skills/xezom-macos-accessibility
 ```
 
-In **Claude Code**, enter `/xezom-macos-accessibility` followed by your task. In **GitHub Copilot CLI**, ask “Use the xezom-macos-accessibility skill to check keyboard focus when I cancel the export sheet.” If you already installed the skill under `.agents/skills` for Codex, Copilot CLI can use that copy too.
+- **[Claude Code](https://code.claude.com/docs/en/skills)** — Enter `/xezom-macos-accessibility` followed by your task.
+- **[GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)** — Ask it to use the `xezom-macos-accessibility` skill by name.
 
-These setup instructions follow both vendors’ documentation. End-to-end testing with this skill in Claude Code and Copilot CLI is still pending. [Claude Code skills](https://code.claude.com/docs/en/skills) · [GitHub Copilot CLI skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)
+End-to-end testing in Claude Code and Copilot CLI is still pending.
 
-### Other AI assistants
+### Other assistants
 
-Attach [SKILL.md](SKILL.md) or paste its contents into a conversation, then share the relevant SwiftUI or AppKit code and describe the task. An assistant can suggest improvements from source alone. Verifying where focus lands after a sheet closes requires access to the running Mac app.
+Attach [SKILL.md](SKILL.md) or paste its contents into your conversation. Include the relevant SwiftUI or AppKit code and any linked examples the assistant can’t access.
 
-## Use a visible button name as a spoken command
+## Try a prompt
 
-Copy [SpokenButton.swift](assets/SpokenButton.swift) into a macOS SwiftUI target when a button needs an alternate spoken name. The visible title stays first in the list of names used by Voice Control. [Apple’s input-label documentation](https://developer.apple.com/documentation/swiftui/view/accessibilityinputlabels%28_%3A%29)
+**Build a feature**
+
+> Add a Rename sheet to my Mac project list. Keep the current name editable until I save.
+
+Look for a labeled field, keyboard shortcuts, a readable validation error and a way to cancel without changing the original name.
+
+**Review source without editing**
+
+> Review this AppKit form without changing any files. Which label belongs to each field, and what should I check with VoiceOver in the running app?
+
+**Check a running app**
+
+> Use $xezom-macos-accessibility on my Mac app’s export sheet. With a disposable document open, use only the keyboard to cancel, reopen the sheet and export. Check where focus lands after cancellation and whether the file was created.
+
+## Swift examples
+
+| Task | Example |
+| --- | --- |
+| Give a SwiftUI button a second spoken name | [SpokenButton.swift](assets/SpokenButton.swift) |
+| Validate a draft and handle Return and Escape in SwiftUI | [RenameSheet.swift](assets/RenameSheet.swift) · macOS 12+ |
+| Connect an AppKit text field to its visible label | [AccessibleTextField.swift](assets/AccessibleTextField.swift) |
+| Restore AppKit editing focus when native restoration fails | [FocusRestoration.swift](assets/FocusRestoration.swift) |
+
+### One button, two spoken names
+
+Copy [SpokenButton.swift](assets/SpokenButton.swift) into your SwiftUI target. Keep the visible title first in the [Voice Control input labels](https://developer.apple.com/documentation/swiftui/view/accessibilityinputlabels%28_%3A%29) and use your existing export action.
 
 ```swift
 SpokenButton("Export PDF", alternatives: ["Save PDF"]) {
@@ -56,37 +79,33 @@ SpokenButton("Export PDF", alternatives: ["Save PDF"]) {
 }
 ```
 
-Here, `exportPDF()` is your app’s existing action. With Voice Control enabled, try “Click Export PDF” and “Click Save PDF.” Confirm each activates the same button once.
+With Voice Control enabled, try “Click Export PDF” and “Click Save PDF” separately. Confirm each command activates the same button exactly once.
 
-## SwiftUI forms and localization
+## Testing guides
 
-[RenameSheet.swift](assets/RenameSheet.swift) demonstrates a macOS 12+ sheet with an editable draft, visible error, initial keyboard focus and standard shortcuts. Present it from a selected row using the existing model’s rename action. Verify the row remains reachable after dismissal. Adapt the synchronous save path if the app can reject a rename.
+| What to check | Guide |
+| --- | --- |
+| Tab order, shortcuts and focus after closing a sheet | [Keyboard navigation](references/keyboard-navigation.md) |
+| Reading order, field names and announcements | [VoiceOver](references/voiceover.md) |
+| Visible names and spoken commands | [Voice Control](references/voice-control.md) |
+| Scanning, selection and alternatives to gestures | [Switch Control](references/switch-control.md) |
+| Translated labels, counts and right-to-left layouts | [Localization](references/localization.md) |
+| Cancellation, invalid input and successful saves | [Regression testing](references/regression-testing.md) |
 
-Use the [localization guide](references/localization.md) for translated names, counts, aliases and right-to-left layouts. The [regression checks](references/regression-testing.md) walk through cancellation, invalid input and a successful rename.
+**Testing the examples?** From the skill repository root on a Mac with Xcode, run the following command.
 
-## AppKit examples
+```sh
+xcrun swiftc -swift-version 6 -typecheck assets/*.swift
+```
 
-- [AccessibleTextField.swift](assets/AccessibleTextField.swift) creates a persistent label, connects it to an editable field and returns both the stack and the field. Pass a localized title.
-- [FocusRestoration.swift](assets/FocusRestoration.swift) checks whether an editable field or its field editor received focus after a sheet closes. Use it only when native restoration fails and focus belongs back in that field.
+This checks Swift types. To verify focus, speech or switch operation, try the interaction in the running app. Keep [developer notes](references/reporting.md) specific to what you observed.
 
-## Development checks
+**Testing the skill itself?** Try the [evaluation scenarios](tests/evaluation-scenarios.md) in a fresh session and [share your results](https://github.com/xezom-labs/xezom-macos-accessibility/issues/new?template=testing.yml).
 
-From the repository root on a Mac with Xcode, run `xcrun swiftc -swift-version 6 -typecheck assets/*.swift`. This checks compilation only. For runtime behavior, try the changed interaction in the app and follow the relevant [keyboard](references/keyboard-navigation.md), [VoiceOver](references/voiceover.md), [Voice Control](references/voice-control.md) or [Switch Control](references/switch-control.md) guide. Keep [developer notes](references/reporting.md) specific to what you observed.
-
-See the [skill evaluation scenarios](tests/evaluation-scenarios.md) and [changelog](CHANGELOG.md).
-
-## Contribute
-
-[Share a problem or idea](https://github.com/xezom-labs/xezom-macos-accessibility/issues/new/choose) in your own words. Feedback from people who use assistive technology is welcome. No coding experience is necessary.
-
-Read the [contribution guide](CONTRIBUTING.md) for pull requests and checks, the [code of conduct](CODE_OF_CONDUCT.md) for community expectations and the [security policy](SECURITY.md) for private reports.
+---
 
 ## About Xezom
 
-At Xezom, we explore how AI can help people use software in ways that work for them, whether they navigate by keyboard, speak a command, or listen to a screen reader. As AI agents take on more of the work of building software, we want accessibility to shape the choices those agents make from the start.
+At Xezom, we want people to use software in ways that work for them, whether they navigate by keyboard, speak a command or listen to a screen reader. We build tools that help developers and AI assistants make those interactions work from the first version of a feature.
 
-This free, open-source skill puts that idea into practice for Mac developers. An agent working on an export dialog can use it to give the Export button a name someone can speak, check where keyboard focus goes when the dialog closes, and identify what still needs a person to verify with VoiceOver. [Visit Xezom](https://www.xezom.com/) · [Read the Xezom Blog](https://www.xezom.com/blog)
-
-## License
-
-[MIT](LICENSE)
+[Visit Xezom](https://www.xezom.com/) · [Xezom Blog](https://www.xezom.com/blog) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
