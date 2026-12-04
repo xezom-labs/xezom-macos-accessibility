@@ -75,6 +75,12 @@ From the repository root on a Mac with Xcode, run `xcrun swiftc -swift-version 6
 
 See the [skill evaluation scenarios](tests/evaluation-scenarios.md) and [changelog](CHANGELOG.md).
 
+## Contribute
+
+[Share a problem or idea](https://github.com/xezom-labs/xezom-macos-accessibility/issues/new/choose) in your own words. Feedback from people who use assistive technology is welcome. No coding experience is necessary.
+
+Read the [contribution guide](CONTRIBUTING.md) for pull requests and checks, the [code of conduct](CODE_OF_CONDUCT.md) for community expectations and the [security policy](SECURITY.md) for private reports.
+
 ## About Xezom
 
 At Xezom, we explore how AI can help people use software in ways that work for them, whether they navigate by keyboard, speak a command, or listen to a screen reader. As AI agents take on more of the work of building software, we want accessibility to shape the choices those agents make from the start.
