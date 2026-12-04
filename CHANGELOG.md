@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Preserve visible keyboard focus in styled controls, including an AppKit focus mask example.
+- Build keyboard-operable menu bar utilities with accessible status, settings and dismissal.
+- Support braille reading and editing with persistent feedback and separate panel and hardware checks.
+- Plan accessible input, shared actions, focus, feedback and observable outcomes before choosing a Mac feature’s architecture. Keep small edits lightweight.
+
 ## 0.1.0-rc.2 — 2026-12-03
 
 - Make ordinary Mac UI development the primary trigger, including requests that never mention accessibility. Keep automatic selection enabled in Codex.
