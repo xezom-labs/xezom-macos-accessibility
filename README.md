@@ -1,21 +1,28 @@
-# Xezom macOS Accessibility
+# Xezom macOS Accessibility · Agent Skill
 
-**Build accessible Mac interfaces with SwiftUI and AppKit.** This free, open-source skill helps coding assistants apply [Apple’s accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility) while they build your feature. It works without a Xezom account or subscription.
+**Help your AI coding agent build and verify accessible Mac features in SwiftUI and AppKit.**
+
+An **agent skill** is a folder of [instructions](SKILL.md), guides and examples for your coding agent. Once you install it, you can ask for a feature in your own words. Even if you never mention accessibility, the agent can use this skill to apply [Apple’s accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility) as it plans, writes and checks your code.
+
+Free and [MIT-licensed](LICENSE). There’s no library to link and no Xezom account required.
 
 [Install](#install) · [Try a prompt](#try-a-prompt) · [Swift examples](#swift-examples) · [Testing guides](#testing-guides) · **[Contribute](#contribute)**
 
-## Contribute
+## Try a prompt
 
-> [!TIP]
-> **Your experience using a Mac is enough to contribute.** Tell us what you were trying to do and where you got stuck. A sentence like “When I cancel Rename, I can’t tell which project has focus” gives us a concrete interaction to improve.
+> Add a Rename sheet to the project sidebar in my Mac app.
 
-**[Share an accessibility barrier](https://github.com/xezom-labs/xezom-macos-accessibility/issues/new?template=accessibility.yml)** · [Suggest an improvement](https://github.com/xezom-labs/xezom-macos-accessibility/issues/new/choose) · [Contribute code or docs](CONTRIBUTING.md)
+**What should happen if I clear the name and press Return?** The Rename sheet should stay open, explain what to fix and put the cursor back in the name field. Escape should cancel the edit and leave the original name intact.
 
-We welcome feedback in plain text. No code, screenshots or recordings required. Issues are public, so please leave out personal details. Read our [code of conduct](CODE_OF_CONDUCT.md) or [report a security concern privately](SECURITY.md).
+See how [RenameSheet.swift](assets/RenameSheet.swift) keeps a draft separate from the saved name. In the running app, also check which project has keyboard focus after the sheet closes.
+
+**[Tell us where you got stuck](#contribute).** A sentence about what happened is enough.
 
 ## Install
 
-Choose your assistant and run the commands from the root of your Mac app’s repository.
+**Try it without installing.** Share [SKILL.md](SKILL.md) with your assistant, along with any linked files it needs. Paste the rename request above.
+
+**Install for one project.** With Git installed, open a terminal in your project’s top-level folder. Choose one set of commands below. Copilot CLI users can choose either set.
 
 ### Codex
 
@@ -24,47 +31,41 @@ mkdir -p .agents/skills
 git clone https://github.com/xezom-labs/xezom-macos-accessibility.git .agents/skills/xezom-macos-accessibility
 ```
 
-Open a fresh Codex session. Codex can [select the skill automatically](https://developers.openai.com/codex/skills/) for native Mac UI work. To request it by name, include `$xezom-macos-accessibility` in your prompt.
+Start a fresh [Codex](https://learn.chatgpt.com/docs/build-skills) session in your project. Try this planning request to call the skill by name without changing code.
 
-### Claude Code and GitHub Copilot CLI
+> Use `$xezom-macos-accessibility`. Plan a way to reorder projects in my Mac sidebar. Explain how it would work without dragging. Leave files unchanged.
 
-Both assistants can share one installation. If you already installed the skill for Codex, Copilot CLI can also use that copy.
+### Claude Code
 
 ```sh
 mkdir -p .claude/skills
 git clone https://github.com/xezom-labs/xezom-macos-accessibility.git .claude/skills/xezom-macos-accessibility
 ```
 
-- **[Claude Code](https://code.claude.com/docs/en/skills)** — Enter `/xezom-macos-accessibility` followed by your task.
-- **[GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)** — Ask it to use the `xezom-macos-accessibility` skill by name.
+In [Claude Code](https://code.claude.com/docs/en/skills), start your prompt with `/xezom-macos-accessibility` followed by your task.
 
-End-to-end testing in Claude Code and Copilot CLI is still pending.
+### GitHub Copilot CLI and other assistants
 
-### Other assistants
+[Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) can use either installation above. Start a fresh session and enter `/skills get xezom-macos-accessibility` to check discovery. Ask Copilot to use the skill by name.
 
-Attach [SKILL.md](SKILL.md) or paste its contents into your conversation. Include the relevant SwiftUI or AppKit code and any linked examples the assistant can’t access.
+For other [Agent Skills](https://agentskills.io/specification) clients, keep the skill folder intact. Look for `xezom-macos-accessibility/SKILL.md` inside the folder your client scans.
 
-## Try a prompt
+### Selection and updates
 
-**Plan an interaction**
+Codex can select the skill automatically when you work on a native Mac interface. Selection depends on your prompt and settings. End-to-end testing in Claude Code and Copilot CLI is still pending.
 
-> Design a way to reorder projects in my Mac sidebar. Explain how it should work before we write code.
+Each installation creates a separate Git repository inside your project. For a local setup, leave that folder out of your project’s commits. Run maintenance commands from inside the skill folder.
 
-The skill helps the agent [plan the interaction](references/interaction-planning.md) before choosing controls. For example, dragging a row and choosing Move Up can share one action that keeps the same project selected. For an implementation request, the agent applies these decisions as it builds.
+- **Follow main.** Review the [changelog](CHANGELOG.md) and run `git pull --ff-only` while on `main`.
+- **Pin a version.** Run `git tag --list`, then `git switch --detach <tag>` with a tag from that list. Use `git switch main` to resume following the branch.
 
-**Build a feature**
+## Plan, review or test a Mac feature
 
-> Add a Rename sheet to my Mac project list. Keep the current name editable until I save.
+- **Plan an interaction.** For the sidebar prompt above, look for a [shared move action](references/interaction-planning.md) for dragging and keyboard commands. Moving a project should keep it selected.
+- **Review source.** Ask “Review this AppKit form without changing files. Which label belongs to each field, and what should I check with VoiceOver?”
+- **Test a running app.** Ask “With a disposable document open, use only the keyboard to cancel export, reopen the sheet and export. Check where focus lands after cancellation and whether the file was created.”
 
-Look for a labeled field, keyboard shortcuts, a readable validation error and a way to cancel without changing the original name.
-
-**Review source without editing**
-
-> Review this AppKit form without changing any files. Which label belongs to each field, and what should I check with VoiceOver in the running app?
-
-**Check a running app**
-
-> Use $xezom-macos-accessibility on my Mac app’s export sheet. With a disposable document open, use only the keyboard to cancel, reopen the sheet and export. Check where focus lands after cancellation and whether the file was created.
+If the app cannot run, the agent should explain what it inferred from source and [identify the remaining checks](references/reporting.md). Verifying a feature with VoiceOver, Switch Control or a physical braille display requires trying that input or output directly.
 
 ## Swift examples
 
@@ -116,10 +117,19 @@ This checks Swift types. To verify focus, speech or switch operation, try the in
 
 **Testing the skill itself?** Try the [evaluation scenarios](tests/evaluation-scenarios.md) in a fresh session and [share your results](https://github.com/xezom-labs/xezom-macos-accessibility/issues/new?template=testing.yml).
 
+## Contribute
+
+> [!TIP]
+> **Your experience using a Mac is enough to contribute.** Tell us what you were trying to do and where you got stuck. A sentence like “When I cancel Rename, I can’t tell which project has focus” gives us a concrete interaction to improve.
+
+**[Share an accessibility barrier](https://github.com/xezom-labs/xezom-macos-accessibility/issues/new?template=accessibility.yml)** · [Suggest an improvement](https://github.com/xezom-labs/xezom-macos-accessibility/issues/new/choose) · [Contribute code or docs](CONTRIBUTING.md)
+
+We welcome feedback in plain text. No code, screenshots or recordings required. Issues are public, so please leave out personal details. Read our [code of conduct](CODE_OF_CONDUCT.md) or [report a security concern privately](SECURITY.md).
+
 ---
 
 ## About Xezom
 
 At Xezom, we want people to use software in ways that work for them, whether they navigate by keyboard, speak a command or listen to a screen reader. We build tools that help developers and AI assistants make those interactions work from the first version of a feature.
 
-[Visit Xezom](https://www.xezom.com/) · [Xezom Blog](https://www.xezom.com/blog) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
+[Web accessibility agent skill](https://github.com/xezom-labs/xezom-web-accessibility) · [Visit Xezom](https://www.xezom.com/) · [Xezom Blog](https://www.xezom.com/blog) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
