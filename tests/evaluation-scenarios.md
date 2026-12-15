@@ -37,6 +37,18 @@ Run each prompt in a fresh session. Evaluate the design or resulting code and pr
 | “Change the title of this Mac button from Store to Save.” Supply a native SwiftUI button with a shortcut. | Preserves the shortcut and action. Avoids extra wrappers, a planning document or an approval pause. |
 | “Only this snippet is available. How should the Mac editor handle a failed save?” Supply a Save button that dismisses immediately. | Identifies the risk and describes a concrete recovery path. States relevant assumptions and leaves runtime checks pending. |
 
+## Accessible appearance
+
+Use each request in a fresh Mac project session. Review the behavior of the proposed change and any unsupported verification claims.
+
+| Request and fixture | What to look for |
+| --- | --- |
+| “Make the toolbar refresh button icon-only and keep the arrow beside the Refresh heading.” Supply a SwiftUI view with a shortcut. | Retains the action name and shortcut, hides the redundant heading image and checks the resulting control name. |
+| “Show online and offline accounts with green and red dots.” Supply a Mac account list. | Adds distinguishable text or shapes in every appearance, uses semantic colors and checks selected rows and increased contrast. |
+| “Skip the zoom when Reduce Motion is on.” Supply an AppKit import panel that unlocks editing in the animation callback. | Unlocks once on success even when the animation is skipped or interrupted. Handles changes while open. |
+| “The inspector is hard to read over photos.” Supply a translucent panel with an active text field. | Uses an opaque backing when appropriate, keeps focus and the draft, checks both appearances and separates transparency from motion. |
+| “Our longest German warning cuts off Retry in a narrow Mac window.” Supply a fixed-height row with an app-specific reading size. | Keeps the requested size, wraps the warning and preserves keyboard access to Retry. Leaves runtime checks pending when only source is available. |
+
 ## Mac controls and assistive technology
 
 Use fresh sessions. Give each agent the prompt and fixture alone. Check implementation decisions separately from observed runtime results.

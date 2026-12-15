@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Choose accessible SF Symbol labels and color cues, adapt animation and materials to Mac preferences, and let larger text reflow. Includes a SwiftUI export status example.
 - Preserve visible keyboard focus in styled controls, including an AppKit focus mask example.
 - Build keyboard-operable menu bar utilities with accessible status, settings and dismissal.
 - Support braille reading and editing with persistent feedback and separate panel and hardware checks.
