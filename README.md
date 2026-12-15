@@ -70,6 +70,7 @@ Look for a labeled field, keyboard shortcuts, a readable validation error and a 
 
 | Task | Example |
 | --- | --- |
+| Keep export status readable with larger text, reduced motion and opaque backgrounds | [ExportStatus.swift](assets/ExportStatus.swift) · macOS 12+ |
 | Give a SwiftUI button a second spoken name | [SpokenButton.swift](assets/SpokenButton.swift) |
 | Validate a draft and handle Return and Escape in SwiftUI | [RenameSheet.swift](assets/RenameSheet.swift) · macOS 12+ |
 | Connect an AppKit text field to its visible label | [AccessibleTextField.swift](assets/AccessibleTextField.swift) |
@@ -94,6 +95,7 @@ With Voice Control enabled, try “Click Export PDF” and “Click Save PDF” 
 
 | What to check | Guide |
 | --- | --- |
+| SF Symbols, color cues, Reduce Motion, Reduce Transparency and larger text | [Accessible appearance](references/appearance.md) |
 | Tab order, shortcuts and focus after closing a sheet | [Keyboard navigation](references/keyboard-navigation.md) |
 | Focus ring visibility, clipping and contrast | [Focus indicators](references/focus-indicators.md) |
 | Status item discovery, keyboard operation and dismissal | [Menu bar utilities](references/menu-bar.md) |
