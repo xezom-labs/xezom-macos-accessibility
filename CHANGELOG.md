@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.0-rc.1 — 2026-12-15
 
+- Install the skill in one command for Codex, Claude Code or GitHub Copilot CLI. Verified the installed instructions, guides, examples and agent metadata in isolated projects with skills CLI 1.11.0. This packaging check does not establish automatic selection or task completion.
+- Find first contributions and testing requests from the README.
 - Explain how to install and invoke the agent skill, with a walkthrough of a Rename sheet that supports keyboard editing and cancellation.
 - Choose accessible SF Symbol labels and color cues, adapt animation and materials to Mac preferences, and let larger text reflow. Includes a SwiftUI export status example.
 - Preserve visible keyboard focus in styled controls, including an AppKit focus mask example.
