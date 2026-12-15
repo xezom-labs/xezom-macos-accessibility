@@ -22,9 +22,25 @@ See how [RenameSheet.swift](assets/RenameSheet.swift) keeps a draft separate fro
 
 **Try it without installing.** Share [SKILL.md](SKILL.md) with your assistant, along with any linked files it needs. Paste the rename request above.
 
-**Install for one project.** With Git installed, open a terminal in your project’s top-level folder. Choose one set of commands below. Copilot CLI users can choose either set.
+**Install for one project.** Open a terminal in the top-level folder of your project. Choose the one-command installer or a Git clone. Use one method per skill to avoid duplicate copies.
 
-### Codex
+### One-command install
+
+With Git, npm and Node.js 22.20.0 or newer, run this command for **Codex**. For **Claude Code**, replace `codex` with `claude-code`. For **GitHub Copilot CLI**, use `github-copilot`.
+
+```sh
+npx --yes skills@1.11.0 add xezom-labs/xezom-macos-accessibility --project --agent codex --yes --no-telemetry
+```
+
+This runs the [Vercel skills CLI](https://github.com/vercel-labs/skills) without confirmation prompts. Review [the instructions](SKILL.md) first. The command installs the current default branch in this project and records the revision in `skills-lock.json`. It disables CLI telemetry for this run.
+
+Check for `xezom-macos-accessibility/SKILL.md` inside `.agents/skills` for Codex or Copilot CLI, or `.claude/skills` for Claude Code. Start a new session and try the prompt above. The installer was tested in fresh projects for all three agents. This checks the installed files only.
+
+### Install with Git
+
+Choose the commands for your agent below. Copilot CLI can use either location.
+
+#### Codex
 
 ```sh
 mkdir -p .agents/skills
@@ -35,7 +51,7 @@ Start a fresh [Codex](https://learn.chatgpt.com/docs/build-skills) session in yo
 
 > Use `$xezom-macos-accessibility`. Plan a way to reorder projects in my Mac sidebar. Explain how it would work without dragging. Leave files unchanged.
 
-### Claude Code
+#### Claude Code
 
 ```sh
 mkdir -p .claude/skills
@@ -44,7 +60,7 @@ git clone https://github.com/xezom-labs/xezom-macos-accessibility.git .claude/sk
 
 In [Claude Code](https://code.claude.com/docs/en/skills), start your prompt with `/xezom-macos-accessibility` followed by your task.
 
-### GitHub Copilot CLI and other assistants
+#### GitHub Copilot CLI and other assistants
 
 [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) can use either installation above. Start a fresh session and enter `/skills get xezom-macos-accessibility` to check discovery. Ask Copilot to use the skill by name.
 
@@ -54,7 +70,9 @@ For other [Agent Skills](https://agentskills.io/specification) clients, keep the
 
 Codex can select the skill automatically when you work on a native Mac interface. Selection depends on your prompt and settings. End-to-end testing in Claude Code and Copilot CLI is still pending.
 
-Each installation creates a separate Git repository inside your project. For a local setup, leave that folder out of your project’s commits. Run maintenance commands from inside the skill folder.
+**CLI installs.** Review the [release notes](https://github.com/xezom-labs/xezom-macos-accessibility/releases) and run `npx skills@1.11.0 update xezom-macos-accessibility --project` from the project root. Review changes to the installed files and lockfile.
+
+**Git clones.** Each clone creates a separate Git repository. For a local setup, leave that folder out of your project’s commits. Run these commands inside the clone.
 
 - **Follow main.** Review the [changelog](CHANGELOG.md) and run `git pull --ff-only` while on `main`.
 - **Pin a version.** Run `git tag --list`, then `git switch --detach <tag>` with a tag from that list. Use `git switch main` to resume following the branch.
@@ -118,6 +136,8 @@ This checks Swift types. To verify focus, speech or switch operation, try the in
 **Testing the skill itself?** Try the [evaluation scenarios](tests/evaluation-scenarios.md) in a fresh session and [share your results](https://github.com/xezom-labs/xezom-macos-accessibility/issues/new?template=testing.yml).
 
 ## Contribute
+
+[Find a good first issue](https://github.com/xezom-labs/xezom-macos-accessibility/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [See where help is wanted](https://github.com/xezom-labs/xezom-macos-accessibility/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
 
 > [!TIP]
 > **Your experience using a Mac is enough to contribute.** Tell us what you were trying to do and where you got stuck. A sentence like “When I cancel Rename, I can’t tell which project has focus” gives us a concrete interaction to improve.
