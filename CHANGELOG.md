@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Extend native workflow, component, media, input and testing guidance to complex Mac interfaces.
+- Add a SwiftUI list with reorder commands, undo, a priority rotor and preview variants. Include executable model checks, a host-dependent UI test and a custom meter example.
+
+The example types and project order model were checked locally. The UI test requires a host app. VoiceOver rotor navigation and physical input checks remain open.
+
 ## 0.2.0-rc.1 — 2026-12-15
 
 - Install the skill in one command for Codex, Claude Code or GitHub Copilot CLI. Verified the installed instructions, guides, examples and agent metadata in isolated projects with skills CLI 1.11.0. This packaging check does not establish automatic selection or task completion.

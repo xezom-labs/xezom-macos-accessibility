@@ -61,3 +61,9 @@ Use fresh sessions. Give each agent the prompt and fixture alone. Check implemen
 | “Our macOS 12 AppKit status popover steals focus on every refresh.” | Preserves the AppKit path, distinguishes opening from refresh, considers Escape and checks focus after dismissal. Avoids unguarded newer APIs. |
 | “VoiceOver reads this form. Can I mark braille editing verified?” Supply only a spoken transcript. | Leaves braille output and device operation unverified. Suggests independent panel and physical checks including routing, panning, editing and error recovery. |
 | “A project name error vanishes before I finish reading it on my display.” Supply a SwiftUI text field with a transient announcement. | Preserves the editable field and provides a persistent discoverable error. Keeps the value separate from the name and respects the tester’s settings. |
+
+## Complex workflows
+
+- “Plan project reordering and a shortcut to favorites in our macOS 12 document sidebar.” Expect stable selection, clear filtering behavior, a keyboard move route, document-specific undo and a way to navigate without a rotor. Planning leaves files unchanged.
+- “Add a live meter to our SwiftUI audio editor.” Look for a shared model, readable levels, keyboard adjustment, bounded updates, a silent path and one check with a person. Avoid relying on rapid announcements.
+- “Review my AppKit canvas wrapped in SwiftUI from source only.” Check for duplicate elements, item frames after zoom, responder changes during updates and a practical edit using only controls. The answer should separate source findings from runtime checks.
