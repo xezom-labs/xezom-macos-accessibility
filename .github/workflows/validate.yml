@@ -21,4 +21,14 @@ jobs:
       - name: Check metadata, layout, YAML and local Markdown links
         run: ruby scripts/validate.rb
       - name: Type-check Swift examples with the macOS 12 deployment target
-        run: xcrun swiftc -swift-version 6 -target arm64-apple-macosx12.0 -typecheck assets/*.swift
+        run: |
+          xcrun swiftc -swift-version 6 -target arm64-apple-macosx12.0 -typecheck assets/*.swift
+          xcrun swiftc -swift-version 6 -D DEBUG -target arm64-apple-macosx12.0 -typecheck assets/*.swift
+      - name: Exercise project movement and undo
+        run: |
+          xcrun swiftc -swift-version 6 assets/ProjectOrder.swift tests/ProjectOrderChecks.swift -o "$RUNNER_TEMP/order"
+          "$RUNNER_TEMP/order"
+      - name: Check AppKit labels, focus restoration and mask bounds
+        run: |
+          xcrun swiftc -swift-version 6 assets/AccessibleTextField.swift assets/InsetFocusButton.swift assets/FocusRestoration.swift tests/AppKitChecks.swift -o "$RUNNER_TEMP/appkit"
+          "$RUNNER_TEMP/appkit"

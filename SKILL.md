@@ -1,31 +1,37 @@
 ---
 name: xezom-macos-accessibility
-description: Use whenever planning, building or changing native macOS UI in SwiftUI or AppKit, even without an accessibility request. Apply Apple’s guidance to Mac windows, settings, menu bar utilities, forms, lists, visible keyboard focus and VoiceOver braille display support. Also use for Mac UI design and source feedback. Skip non-UI work and other platforms unless a Mac interface is affected.
+description: Use whenever planning, building or changing native macOS UI in SwiftUI or AppKit, even without an accessibility request. Apply Apple’s guidance to Mac windows, settings, menu bar utilities, forms, tables, custom controls, editors, charts, live updates, visible keyboard focus and VoiceOver braille display support. Also use for Mac UI design and source feedback. Skip non-UI work and other platforms unless a Mac interface is affected.
 ---
 
 # Build accessible Mac features
 
-Treat accessibility as part of the requested feature from the first design decision. Use the project context to recognize a Mac target even when the prompt just says “add a settings toggle.” For shared views, scope Mac-specific behavior to macOS. Preserve existing accessible defaults and avoid adding unrelated work.
+Build accessibility in from the first design decision. Infer the Mac target from project context, even for “add a settings toggle.” Limit Mac behavior to macOS in shared views. Preserve existing accessible defaults.
 
-Start with the person’s task and the requested change. Identify the framework, minimum macOS version, existing controls and expected result. Use Apple’s [Accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility) and the API documentation for the target SDK. Distinguish Apple’s recommendations from project choices.
-
-When building a feature, implement accessibility alongside the interaction. For a design question, describe the intended behavior. For a source-only request, inspect the supplied code, explain the likely effect and suggest a specific change. Leave files and runtime settings alone in review-only work. Stay within the feature the developer asked about.
+Inspect the framework, minimum macOS version, existing controls and expected result. Distinguish [Apple’s recommendations](https://developer.apple.com/design/human-interface-guidelines/accessibility) from project choices. For design questions describe the intended behavior and stop. For source-only feedback explain the likely effect and suggest a specific change without editing or running anything.
 
 ## Plan before choosing the implementation
 
-Before choosing a view hierarchy, state model or input handlers, identify what the person must be able to do and how they will know it worked. Inspect the existing feature first when available. For a small edit, apply this reasoning inline and preserve working behavior.
+Identify what a person must be able to do and how they will know it worked. Plan small edits inline.
 
-For new workflows, custom controls or changes involving multiple states, follow the [interaction planning guide](references/interaction-planning.md). Decide how people reach and operate each action without a pointer, which state owns the result, and where focus and feedback belong after transitions. If the proposed design blocks a path, change the design before coding. Turn the important decisions into observable checks.
+For new workflows, custom controls and state changes, use [interaction planning](references/interaction-planning.md). Decide how to operate each action without a pointer, who owns the result and where focus and feedback go. Resolve blocked paths before coding. Define observable checks.
 
-For a planning-only request, explain the relevant decisions and stop before editing. For implementation requests, carry the decisions into the code and checks without an extra approval step or a separate planning document.
+For implementation, carry decisions straight into the code and checks. Use [the development guide](references/development.md) for SDK availability, component generation, previews, XCTest, XCUITest and human verification.
 
 ## Design the interaction
 
-- Preserve a [visible keyboard focus indicator](references/focus-indicators.md) when styling controls. Check its edges for clipping. Selection and hover alone cannot tell someone where the next keystroke goes.
-- For [menu bar utilities](references/menu-bar.md), plan how someone finds the status item, reads its state, operates its menu or panel and dismisses it without a pointer, even when there is no main window.
+Load the relevant guide for the feature.
+
+- [Native workflows](references/native-workflows.md) for controls, help and modifiers, tables, sidebars, menus, toolbars, settings, search, drag alternatives, undo and multiple windows.
+- [State and input](references/state-and-input.md) for errors, empty states, progress, onboarding, notifications, media, live feeds, games and adaptive input.
+- [Custom controls](references/custom-controls.md) for SwiftUI and AppKit bridges, hierarchy, rotors, charts, canvases, editors, custom actions, focus and performance.
+
+Apply these checks to the affected interaction.
+
+- Preserve [visible keyboard focus](references/focus-indicators.md) distinct from hover and selection. Check for clipping.
+- For [menu bar utilities](references/menu-bar.md), check discovery, state, operation and dismissal without a pointer or main window.
 - Start with native controls and inspect their default semantics before adding overrides. Give editable fields persistent visible labels. Expose the name, role, value, state and actions a person needs. Keep decorative images out of navigation and preserve meaningful children.
 - Trace entry, editing, confirmation, cancellation, failure and return where applicable. Preserve edits on failure. Check what Return activates while editing. Keep destructive actions out of the default keyboard path. Provide alternatives to pointer-only gestures.
-- For icons, status, typography, animation or materials, use the [Mac appearance guide](references/appearance.md). Give meaningful symbols a name, pair color with another cue, and make room for larger text. Adapt movement and translucent backgrounds independently to the person’s settings.
+- Use [Mac appearance guidance](references/appearance.md) for symbol names, non-color cues, larger text and independent motion and transparency preferences.
 - Make progress, errors and completion perceivable without moving focus on every update. Keep the outcome available when an animation finishes or is skipped.
 - Localize visible text and spoken names together. Use [localization guidance](references/localization.md) for interpolated names, counts, aliases, translated layouts and right-to-left navigation.
 - For a SwiftUI sheet with validation and keyboard actions, see [RenameSheet.swift](assets/RenameSheet.swift). For AppKit field labeling see [AccessibleTextField.swift](assets/AccessibleTextField.swift). Adapt examples to the existing view hierarchy and localization strategy.
@@ -40,7 +46,7 @@ For a planning-only request, explain the relevant decisions and stop before edit
 
 ## Check the change
 
-Revisit the outcomes chosen during planning. If the implementation changed the interaction, update the checks to match the intended user outcome. For behavior changes, use [focused regression checks](references/regression-testing.md). Reuse the project’s test target where available. For a small change, check the affected behavior without introducing a new testing framework.
+Revisit planned outcomes and adjust checks if the interaction changed. Add [focused regression checks](references/regression-testing.md) using the existing test target when available. Keep small changes proportionate.
 
 When runtime work is in scope and available, build and exercise the changed interaction with disposable data. Inspect native roles, names, values, states and focus in Accessibility Inspector or an equivalent native tool. Check the result, including cancellation or recovery when relevant. Follow Apple’s [testing guidance](https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app). Ask before changing someone’s accessibility preferences.
 

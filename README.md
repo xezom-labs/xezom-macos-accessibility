@@ -97,6 +97,8 @@ If the app cannot run, the agent should explain what it inferred from source and
 | Match an AppKit keyboard focus ring to inset artwork | [InsetFocusButton.swift](assets/InsetFocusButton.swift) |
 | Add a SwiftUI menu bar utility with status, Settings and Quit | [SyncMenuExtra.swift](assets/SyncMenuExtra.swift) · macOS 14+ |
 | Keep a SwiftUI field editable with an error that braille users can revisit | [ProjectNameEditor.swift](assets/ProjectNameEditor.swift) · macOS 12+ |
+| Reorder a list with visible buttons, undo and a priority rotor | [ProjectOrder.swift](assets/ProjectOrder.swift) · macOS 12+, additional row actions on macOS 13+ |
+| Give a drawn meter an adjustable value and separate buttons | [IntensityControl.swift](assets/IntensityControl.swift) · macOS 12+ |
 
 ### One button, two spoken names
 
@@ -114,6 +116,10 @@ With Voice Control enabled, try “Click Export PDF” and “Click Save PDF” 
 
 | What to check | Guide |
 | --- | --- |
+| Tables, search, windows, drag alternatives and undo | [Native workflows](references/native-workflows.md) |
+| Progress, errors, onboarding, notifications, media and games | [State and input](references/state-and-input.md) |
+| Rotors, custom controls, charts, editing and framework bridges | [Custom controls](references/custom-controls.md) |
+| Deployment support, previews and writing tests | [Development workflow](references/development.md) |
 | SF Symbols, color cues, Reduce Motion, Reduce Transparency and larger text | [Accessible appearance](references/appearance.md) |
 | Tab order, shortcuts and focus after closing a sheet | [Keyboard navigation](references/keyboard-navigation.md) |
 | Focus ring visibility, clipping and contrast | [Focus indicators](references/focus-indicators.md) |
@@ -131,7 +137,7 @@ With Voice Control enabled, try “Click Export PDF” and “Click Save PDF” 
 xcrun swiftc -swift-version 6 -typecheck assets/*.swift
 ```
 
-This checks Swift types. To verify focus, speech or switch operation, try the interaction in the running app. Keep [developer notes](references/reporting.md) specific to what you observed.
+This checks Swift types. Run [the local checks](CONTRIBUTING.md) to exercise the list’s movement, selection and undo behavior, AppKit label associations, simulated focus restoration and focus ring geometry. The [UI test template](tests/ProjectOrderUITests.swift) needs an app target with a disposable fixture. To verify focus, speech or switch operation, try the interaction in the running app. Keep [developer notes](references/reporting.md) specific to what you observed.
 
 **Testing the skill itself?** Try the [evaluation scenarios](tests/evaluation-scenarios.md) in a fresh session and [share your results](https://github.com/xezom-labs/xezom-macos-accessibility/issues/new?template=testing.yml).
 
