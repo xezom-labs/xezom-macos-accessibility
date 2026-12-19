@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0-rc.1 — 2026-12-18
 
 - Protect the active editor when a sheet finishes closing. Add regression checks for AppKit field labels, responder changes and focus ring geometry.
 - Stack the intensity buttons when their full titles need more room. Use the stacked layout on macOS 12.
