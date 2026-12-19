@@ -26,15 +26,16 @@ ruby scripts/validate.rb
 xcrun swiftc -swift-version 6 -target arm64-apple-macosx12.0 -typecheck assets/*.swift
 ```
 
-To include development previews and exercise reordering without a host app, run these checks from the repository root.
+To include development previews, exercise reordering and check AppKit controls without a host app, run these checks from the repository root.
 
 ```sh
 xcrun swiftc -swift-version 6 -D DEBUG -target arm64-apple-macosx12.0 -typecheck assets/*.swift
 checks="$(mktemp -d)"
 xcrun swiftc -swift-version 6 assets/ProjectOrder.swift tests/ProjectOrderChecks.swift -o "$checks/order" && "$checks/order"
+xcrun swiftc -swift-version 6 assets/AccessibleTextField.swift assets/InsetFocusButton.swift assets/FocusRestoration.swift tests/AppKitChecks.swift -o "$checks/appkit" && "$checks/appkit"
 ```
 
-The workflow runs the package, Swift and model checks on pull requests. The [UI test](tests/ProjectOrderUITests.swift) is a template for a [configured app target](references/development.md). First-time contributors may need a maintainer to approve the workflow run. For instruction changes, try the relevant [evaluation scenarios](tests/evaluation-scenarios.md) in a fresh session. For interaction changes, describe the [regression checks](references/regression-testing.md) you tried. Say what you actually heard, saw or operated. Compilation alone cannot establish assistive technology behavior.
+The workflow runs the package, Swift, model and [AppKit checks](tests/AppKitChecks.swift) on pull requests. The AppKit test simulates key-window status and uses real fields. Check actual sheet dismissal, keyboard focus and focus-ring drawing in the running app. The [UI test](tests/ProjectOrderUITests.swift) is a template for a [configured app target](references/development.md). First-time contributors may need a maintainer to approve the workflow run. For instruction changes, try the relevant [evaluation scenarios](tests/evaluation-scenarios.md) in a fresh session. For interaction changes, describe the [regression checks](references/regression-testing.md) you tried. Say what you actually heard, saw or operated. Compilation alone cannot establish assistive technology behavior.
 
 ## Review and credit
 

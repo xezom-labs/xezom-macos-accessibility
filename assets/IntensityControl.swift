@@ -30,10 +30,19 @@ struct IntensityControl: View {
                 .accessibilityValue(Text("\(level) of 5"))
             }
             // Preserve independent, visible keyboard and pointer controls.
-            HStack {
-                Button("Decrease intensity") { setLevel(level - 1) }.disabled(level <= 0)
-                Button("Increase intensity") { setLevel(level + 1) }.disabled(level >= 5)
+            if #available(macOS 13, *) {
+                ViewThatFits(in: .horizontal) {
+                    HStack { adjustments }.fixedSize(horizontal: true, vertical: false)
+                    VStack(alignment: .leading) { adjustments }
+                }
+            } else {
+                VStack(alignment: .leading) { adjustments }
             }
         }
+    }
+
+    @ViewBuilder private var adjustments: some View {
+        Button("Decrease intensity") { setLevel(level - 1) }.disabled(level <= 0)
+        Button("Increase intensity") { setLevel(level + 1) }.disabled(level >= 5)
     }
 }

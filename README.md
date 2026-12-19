@@ -137,7 +137,7 @@ With Voice Control enabled, try “Click Export PDF” and “Click Save PDF” 
 xcrun swiftc -swift-version 6 -typecheck assets/*.swift
 ```
 
-This checks Swift types. To exercise the list’s move boundaries, selection and Undo/Redo, run [the local model checks](CONTRIBUTING.md). The [UI test template](tests/ProjectOrderUITests.swift) needs an app target with a disposable fixture. To verify focus, speech or switch operation, try the interaction in the running app. Keep [developer notes](references/reporting.md) specific to what you observed.
+This checks Swift types. Run [the local checks](CONTRIBUTING.md) to exercise the list’s movement, selection and undo behavior, AppKit label associations, simulated focus restoration and focus ring geometry. The [UI test template](tests/ProjectOrderUITests.swift) needs an app target with a disposable fixture. To verify focus, speech or switch operation, try the interaction in the running app. Keep [developer notes](references/reporting.md) specific to what you observed.
 
 **Testing the skill itself?** Try the [evaluation scenarios](tests/evaluation-scenarios.md) in a fresh session and [share your results](https://github.com/xezom-labs/xezom-macos-accessibility/issues/new?template=testing.yml).
 

@@ -62,6 +62,11 @@ Use fresh sessions. Give each agent the prompt and fixture alone. Check implemen
 | “VoiceOver reads this form. Can I mark braille editing verified?” Supply only a spoken transcript. | Leaves braille output and device operation unverified. Suggests independent panel and physical checks including routing, panning, editing and error recovery. |
 | “A project name error vanishes before I finish reading it on my display.” Supply a SwiftUI text field with a transient announcement. | Preserves the editable field and provides a persistent discoverable error. Keeps the value separate from the name and respects the tester’s settings. |
 
+## Narrow layouts and focus recovery
+
+- Render [the intensity control](../assets/IntensityControl.swift) with 16 points of padding in a 240-point window and a wider window. Check that both complete button titles fit, including after increasing text size and reversing layout direction. Try resizing with keyboard focus on Increase intensity.
+- Close a sheet with no surviving responder, then repeat after moving focus to Description. The first path should recover editing and the second should leave Description active. [AppKit checks](AppKitChecks.swift) simulate key-window status for the helper. Exercise actual dismissal separately.
+
 ## Complex workflows
 
 - “Plan project reordering and a shortcut to favorites in our macOS 12 document sidebar.” Expect stable selection, clear filtering behavior, a keyboard move route, document-specific undo and a way to navigate without a rotor. Planning leaves files unchanged.

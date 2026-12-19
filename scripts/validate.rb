@@ -16,7 +16,7 @@ end
 
 %w[README.md LICENSE SKILL.md agents/openai.yaml CHANGELOG.md
    assets/ProjectOrder.swift assets/IntensityControl.swift
-   tests/ProjectOrderChecks.swift tests/ProjectOrderUITests.swift tests/evaluation-scenarios.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md
+   tests/AppKitChecks.swift tests/ProjectOrderChecks.swift tests/ProjectOrderUITests.swift tests/evaluation-scenarios.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md
    .github/PULL_REQUEST_TEMPLATE.md .github/workflows/validate.yml].each do |path|
   check(File.file?(path) && File.size?(path), "Missing or empty file: #{path}")
 end

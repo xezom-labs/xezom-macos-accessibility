@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Protect the active editor when a sheet finishes closing. Add regression checks for AppKit field labels, responder changes and focus ring geometry.
+- Stack the intensity buttons when their full titles need more room. Use the stacked layout on macOS 12.
 - Extend native workflow, component, media, input and testing guidance to complex Mac interfaces.
 - Add a SwiftUI list with reorder commands, undo, a priority rotor and preview variants. Include executable model checks, a host-dependent UI test and a custom meter example.
 
