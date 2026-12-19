@@ -32,8 +32,13 @@ final class ProjectOrder: ObservableObject {
               canMove(id, direction) else { return false }
         projects.swapAt(index, index + direction.rawValue)
         selection = id
-        undo?.registerUndo(withTarget: self) { [weak undo] order in
+        // Use the window's main-thread undo manager. Older SDKs import the
+        // handler without actor isolation. Register redo before undo returns.
+        let inverse: @MainActor @Sendable (ProjectOrder) -> Void = { [weak undo] order in
             order.move(id, direction.inverse, undo: undo)
+        }
+        undo?.registerUndo(withTarget: self) { order in
+            MainActor.assumeIsolated { inverse(order) }
         }
         undo?.setActionName(NSLocalizedString("Move Project", comment: "Undo menu item"))
         return true
